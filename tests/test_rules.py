@@ -287,8 +287,15 @@ def test_shd050_main_scope_hardened_clean():
     assert findings_for("PermitRootLogin no\nPasswordAuthentication yes\n", "SHD050") == []
 
 
-def test_shd050_prohibit_password_still_counts():
-    first("PermitRootLogin prohibit-password\nPasswordAuthentication yes\n", "SHD050")
+def test_shd050_prohibit_password_is_not_a_root_password_login():
+    # OpenSSH: prohibit-password allows root only by key. Pairing it with
+    # PasswordAuthentication yes is a risk for other accounts (SHD051), but
+    # the root account cannot type a password - this was a false positive.
+    assert findings_for("PermitRootLogin prohibit-password\nPasswordAuthentication yes\n", "SHD050") == []
+
+
+def test_shd050_forced_commands_only_is_not_a_root_password_login():
+    assert findings_for("PermitRootLogin forced-commands-only\nPasswordAuthentication yes\n", "SHD050") == []
 
 
 def test_shd051_only_password_left():

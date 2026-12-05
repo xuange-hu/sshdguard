@@ -1115,7 +1115,7 @@ def _shd036(ctx: Context) -> Iterator[Issue]:
     2,
     "The same scope allows root login and password authentication. That combination is the single most brute-"
     "forced thing on the internet; it does not need a zero-day, only a dictionary.",
-    "PermitRootLogin prohibit-password (or no), or PasswordAuthentication no -- at least one of the two.",
+    "Set PermitRootLogin no, or leave it at prohibit-password and also disable PasswordAuthentication.",
 )
 def _shd050(ctx: Context) -> Iterator[Issue]:
     for scope in ctx.scopes():
@@ -1126,7 +1126,10 @@ def _shd050(ctx: Context) -> Iterator[Issue]:
             and password is not None
             and root.args
             and password.args
-            and root.args[0].lower() in ("yes", "prohibit-password")
+            # OpenSSH: prohibit-password / forced-commands-only allow root only
+            # via keys, never via PasswordAuthentication. Only "yes" actually
+            # puts a password prompt on the root account.
+            and root.args[0].lower() == "yes"
             and password.args[0].lower() in YES
         ):
             yield Issue(
