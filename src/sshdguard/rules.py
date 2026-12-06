@@ -582,8 +582,10 @@ def _shd016(ctx: Context) -> Iterator[Issue]:
                     saw=entry.raw.strip(),
                     where=entry.where,
                 )
-            elif token.startswith("/"):
-                break  # first absolute entry wins; later tokens are dead text
+            # AuthorizedKeysFile accepts multiple whitespace-separated paths
+            # (commonly the default '.ssh/authorized_keys .ssh/authorized_keys2').
+            # Breaking at the first absolute token left any trailing path --
+            # e.g. a world-writable '/tmp/keys' -- completely unaudited.
 
 
 @rule(
@@ -1319,7 +1321,15 @@ def _shd072(ctx: Context) -> Iterator[Issue]:
         return
     ladder = STRENGTH["PERMITROOTLOGIN"]
     main_entry = main.first("PERMITROOTLOGIN")
-    main_idx = ladder.index(main_entry.args[0].lower()) if main_entry and main_entry.args and main_entry.args[0].lower() in ladder else len(ladder)
+    # With no main-scope value the *effective* default is `prohibit-password`
+    # (OpenSSH >= 7.0), not "unset = infinite". Using len(ladder) made every
+    # Match value look weaker than main, so `PermitRootLogin no` inside a
+    # Match -- the strictest possible value -- was reported as "re-enables
+    # root login".
+    if main_entry and main_entry.args and main_entry.args[0].lower() in ladder:
+        main_idx = ladder.index(main_entry.args[0].lower())
+    else:
+        main_idx = ladder.index("prohibit-password")
     for scope in ctx.app.match_scopes:
         for entry in scope.entries:
             if entry.keyword != "PERMITROOTLOGIN" or not entry.args:

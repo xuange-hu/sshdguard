@@ -360,6 +360,20 @@ def test_shd072_root_not_set_in_main():
     first("Match User admin\n    PermitRootLogin yes\n", "SHD072")
 
 
+def test_shd072_no_in_match_is_stricter_than_the_default():
+    """With nothing set in main the default is prohibit-password. `no` in a
+    Match is the strictest value, not a re-enablement, so it must not fire."""
+    assert findings_for("Match User admin\n    PermitRootLogin no\n", "SHD072") == []
+
+
+def test_shd016_checks_every_path_not_just_the_first_absolute_one():
+    """AuthorizedKeysFile takes multiple whitespace-separated paths; a
+    world-writable second path used to escape because the loop broke on the
+    first absolute token."""
+    first("AuthorizedKeysFile /etc/ssh/keys /tmp/evil\n", "SHD016")
+    assert findings_for("AuthorizedKeysFile /etc/ssh/a /etc/ssh/b\n", "SHD016") == []
+
+
 def test_shd073_dead_glob():
     finding = first("Include /etc/ssh/sshd_config.d/*.definitely-missing\n", "SHD073")
     assert "matches no file" in finding.message
