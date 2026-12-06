@@ -1,6 +1,6 @@
 # sshdguard
 
-[![tests](https://img.shields.io/badge/tests-149-brightgreen)](https://github.com/xuange-hu/sshdguard/actions)
+[![tests](https://img.shields.io/badge/tests-150-brightgreen)](https://github.com/xuange-hu/sshdguard/actions)
 [![python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![deps](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)](https://github.com/xuange-hu/sshdguard/blob/main/pyproject.toml)

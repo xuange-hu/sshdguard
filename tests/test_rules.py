@@ -192,6 +192,16 @@ def test_shd022_weak_mac_appended():
     first("MACs +hmac-sha1\n", "SHD022")
 
 
+def test_shd020_022_also_cover_the_prepend_caret_form():
+    """`^` prepends to the default list exactly like `+` appends. The plain
+    rules skipped both forms but SHD020-022 only handled `+`, so a weak
+    algorithm prepended with `^` escaped every algorithm rule."""
+    first("KexAlgorithms ^diffie-hellman-group1-sha1\n", "SHD020")
+    first("Ciphers ^3des-cbc\n", "SHD021")
+    first("MACs ^hmac-md5\n", "SHD022")
+    assert findings_for("Ciphers ^chacha20-poly1305@openssh.com\n", "SHD021") == []
+
+
 def test_shd023_kbd_interactive():
     first("KbdInteractiveAuthentication yes\n", "SHD023")
 

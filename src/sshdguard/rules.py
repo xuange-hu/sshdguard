@@ -669,7 +669,7 @@ def _shd019(ctx: Context) -> Iterator[Issue]:
 
 @rule(
     "SHD020",
-    "weak kex appended with +",
+    "weak kex appended/prepended with +/^",
     "medium",
     3,
     1,
@@ -681,12 +681,12 @@ def _shd020(ctx: Context) -> Iterator[Issue]:
     for _scope, entry in _iter_entries(ctx):
         if entry.keyword != "KEXALGORITHMS":
             continue
-        if not entry.args or not entry.args[0].startswith("+"):
+        if not entry.args or not entry.args[0].startswith(("+", "^")):
             continue
         weak = ctx.weak_algorithms(entry, WEAK_KEX)
         if weak:
             yield Issue(
-                message=f"weak key exchange appended to defaults: {', '.join(weak)}",
+                message=f"weak key exchange appended/prepended to defaults: {', '.join(weak)}",
                 line=entry.line,
                 offset=entry.offset,
                 length=entry.length,
@@ -697,7 +697,7 @@ def _shd020(ctx: Context) -> Iterator[Issue]:
 
 @rule(
     "SHD021",
-    "weak cipher appended with +",
+    "weak cipher appended/prepended with +/^",
     "medium",
     3,
     1,
@@ -709,12 +709,12 @@ def _shd021(ctx: Context) -> Iterator[Issue]:
     for _scope, entry in _iter_entries(ctx):
         if entry.keyword != "CIPHERS":
             continue
-        if not entry.args or not entry.args[0].startswith("+"):
+        if not entry.args or not entry.args[0].startswith(("+", "^")):
             continue
         weak = ctx.weak_algorithms(entry, WEAK_CIPHERS)
         if weak:
             yield Issue(
-                message=f"weak cipher appended to defaults: {', '.join(weak)}",
+                message=f"weak cipher appended/prepended to defaults: {', '.join(weak)}",
                 line=entry.line,
                 offset=entry.offset,
                 length=entry.length,
@@ -725,7 +725,7 @@ def _shd021(ctx: Context) -> Iterator[Issue]:
 
 @rule(
     "SHD022",
-    "weak MAC appended with +",
+    "weak MAC appended/prepended with +/^",
     "medium",
     3,
     1,
@@ -736,12 +736,12 @@ def _shd022(ctx: Context) -> Iterator[Issue]:
     for _scope, entry in _iter_entries(ctx):
         if entry.keyword != "MACS":
             continue
-        if not entry.args or not entry.args[0].startswith("+"):
+        if not entry.args or not entry.args[0].startswith(("+", "^")):
             continue
         weak = ctx.weak_algorithms(entry, WEAK_MACS)
         if weak:
             yield Issue(
-                message=f"weak MAC appended to defaults: {', '.join(weak)}",
+                message=f"weak MAC appended/prepended to defaults: {', '.join(weak)}",
                 line=entry.line,
                 offset=entry.offset,
                 length=entry.length,
