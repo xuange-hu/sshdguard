@@ -1,5 +1,11 @@
 # sshdguard
 
+> **Fleet note:** this auditor is vendored into [seclint](https://github.com/xuange-hu/seclint) —
+> one command that dispatches every auditor in the fleet by filename, merges their SARIF into a
+> single report, and marks the lines where independent engines agree. This repo stays the source
+> of truth for its own rules.
+
+
 [![CI](https://github.com/xuange-hu/sshdguard/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/sshdguard/actions/workflows/ci.yml)
 [![tests-150%20passing](https://img.shields.io/badge/tests-150%20passing-brightgreen)](https://github.com/xuange-hu/sshdguard/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/badge/pypi-v0.1.0-blue)](https://pypi.org/project/sshdguard/)
