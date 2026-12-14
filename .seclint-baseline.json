@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "accepted": [
+    {
+      "fingerprint": "f2c4a8397d106587",
+      "rule": "generic-password-assignment",
+      "uri": "src/sshdguard/rules.py",
+      "level": "note",
+      "message": "Generic password assignment (confidence=likely, entropy=3.42, masked=scop******t()"
+    }
+  ]
+}
