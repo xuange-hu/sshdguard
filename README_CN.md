@@ -28,13 +28,16 @@ cd sshdguard && pip install .
 sshdguard demo                 # 内置 4 份配置，45 条规则全部命中
 sshdguard scan /etc/ssh        # 审计线上目录
 sshdguard rules                # 规则总表
+> **PyPI 上还没有发布。** 下面的命令直接从 git 装 `v1` 标签；PyPI 名字已占位，
+> 现在 `pip install sshdguard` 会 404。
+
 ```
 
 退出码：0 = 在 `--fail-on`（默认 `high`）之上无结论，1 = 有结论，2 = 输入读不了。可直接做 CI 门禁。
 
 ## 单文件结构，零依赖
 
-核心只依赖 CPython 3.10+ 标准库：不用 PyYAML、不绑 OpenSSH、不联网。跑 `sshd` 的机器通常是资产里供给最差的一台——审计必须能在那里跑（离线内网、极简镜像、救援 shell）。MCP server 是可选 extra（`pip install "sshdguard[mcp]"`）。
+核心只依赖 CPython 3.10+ 标准库：不用 PyYAML、不绑 OpenSSH、不联网。跑 `sshd` 的机器通常是资产里供给最差的一台——审计必须能在那里跑（离线内网、极简镜像、救援 shell）。MCP server 是可选 extra（`pip install "sshdguard[mcp] @ git+https://github.com/xuange-hu/sshdguard@v1"`）。
 
 ## 一条结论长什么样
 

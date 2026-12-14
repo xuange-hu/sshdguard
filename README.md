@@ -30,13 +30,17 @@ cd sshdguard && pip install .
 sshdguard demo                 # 4 built-in configs that fire all 45 rules
 sshdguard scan /etc/ssh        # audit a live tree
 sshdguard rules                # the full table
+> **Not on PyPI yet.** The commands below install the `v1` tag straight from
+> git; the name on PyPI is reserved but nothing is published there. `pip
+> install sshdguard` would 404 today.
+
 ```
 
 Exit code 0 = clean at `--fail-on` (default `high`), 1 = findings, 2 = input unreadable. CI-ready.
 
 ## One file, no dependencies
 
-The core runs on CPython 3.10+ with nothing installed: no PyYAML, no OpenSSH bindings, no network. The box that runs `sshd` is usually the least provisioned one in the estate -- the audit has to run there (air-gapped, minimal images, rescue shells). The MCP server is an optional extra (`pip install "sshdguard[mcp]"`).
+The core runs on CPython 3.10+ with nothing installed: no PyYAML, no OpenSSH bindings, no network. The box that runs `sshd` is usually the least provisioned one in the estate -- the audit has to run there (air-gapped, minimal images, rescue shells). The MCP server is an optional extra (`pip install "sshdguard[mcp] @ git+https://github.com/xuange-hu/sshdguard@v1"`).
 
 ## What a finding looks like
 
