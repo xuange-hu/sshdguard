@@ -87,6 +87,13 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     color = not args.no_color and sys.stdout.isatty()
     exit_code = 0
     for report in reports:
+        if report.app.errors and not report.findings:
+            # README contract: exit 2 = input unreadable. A file that could not
+            # be parsed yields zero findings; without this it silently "passes".
+            print(f"sshdguard: input unreadable: {report.source}", file=sys.stderr)
+            for err in report.app.errors:
+                print(f"sshdguard: {err}", file=sys.stderr)
+            exit_code = 2
         if args.json:
             print(render.to_json(report))
         elif args.sarif:

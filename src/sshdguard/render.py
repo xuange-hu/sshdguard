@@ -44,6 +44,11 @@ def _summary(report: Report) -> str:
 def text(report: Report, color: bool = False) -> str:
     """The terminal report."""
     lines = [report.source, f"  {_summary(report)}", ""]
+    if report.app.errors:
+        lines.append("  parse errors:")
+        for err in report.app.errors:
+            lines.append(f"    - {err}")
+        lines.append("")
 
     if not report.findings:
         lines.append("  no findings")
@@ -85,6 +90,7 @@ def json_dict(report: Report) -> dict[str, Any]:
             "by_rule": report.by_rule(),
             "rules_run": report.rules_run,
         },
+        "errors": list(report.app.errors),
         "findings": [
             {
                 "rule": finding.rule,
