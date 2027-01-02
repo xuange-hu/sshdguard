@@ -11,6 +11,8 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 
+**30-second pitch (copy-paste)**
+A zero-dependency sshd_config auditor that runs anywhere Python runs. 45 deterministic rules across three passes, effective-config reasoning, evidence-first, MCP server.
 **Zero-dependency sshd_config security auditor. 45 rules in three passes, evidence-first with line numbers and byte offsets, SARIF for GitHub code scanning, MCP tools for agents.**
 
 Read the config the way an attacker does -- and the way `sshd` itself does:
